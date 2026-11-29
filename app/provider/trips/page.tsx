@@ -184,7 +184,7 @@ export default function ProviderTripsPage() {
   };
 
   useEffect(() => {
-    loadTrips();
+    const initialLoad = window.setTimeout(() => loadTrips(), 0);
 
     // CHANGED: Listen for booking updates from Provider Active Trip
     // and Customer Booking pages.
@@ -204,6 +204,7 @@ export default function ProviderTripsPage() {
     );
 
     return () => {
+      window.clearTimeout(initialLoad);
       window.removeEventListener("storage", handleStorage);
 
       window.removeEventListener(

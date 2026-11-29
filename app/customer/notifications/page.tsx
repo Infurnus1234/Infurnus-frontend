@@ -196,7 +196,7 @@ export default function NotificationsPage() {
               </div>
 
               <h2 className="mt-5 font-bold text-slate-900">
-                You're all caught up
+                You&apos;re all caught up
               </h2>
 
               <p className="mt-2 text-sm text-slate-500">
@@ -281,7 +281,7 @@ export default function NotificationsPage() {
               </h2>
 
               <p className="mt-1 text-sm leading-6 text-slate-500">
-                Manage which updates you'd like to receive from Infurnus.
+                Manage which updates you&apos;d like to receive from Infurnus.
               </p>
             </div>
 

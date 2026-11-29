@@ -334,7 +334,7 @@ export default function ActiveTripPage() {
       /*
        * Read previous completed trips
        */
-      let existingTrips: any[] = [];
+      let existingTrips: (typeof completedTrip)[] = [];
 
       try {
         existingTrips = JSON.parse(

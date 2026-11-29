@@ -577,7 +577,7 @@ export default function ProviderDashboard() {
                     <th className="pb-3">Status</th>
                     <th className="pb-3">Location</th>
                     <th className="pb-3 text-right">
-                      Today's Earnings
+                      Today&apos;s Earnings
                     </th>
                   </tr>
                 </thead>

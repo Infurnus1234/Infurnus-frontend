@@ -1,0 +1,8 @@
+{
+  "projects": { "default": "infurnus-mobility-2026" },
+  "targets": {
+    "infurnus-mobility-2026": {
+      "hosting": { "website": ["infurnus-public-website"] }
+    }
+  }
+}

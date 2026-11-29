@@ -91,31 +91,34 @@ export default function ProviderVehiclesPage() {
 
   // CHANGED: Load vehicles from localStorage.
   useEffect(() => {
-    try {
-      const storedVehicles = localStorage.getItem(
-        VEHICLES_STORAGE_KEY
-      );
+    const initialLoad = window.setTimeout(() => {
+      try {
+        const storedVehicles = localStorage.getItem(
+          VEHICLES_STORAGE_KEY
+        );
 
-      if (storedVehicles) {
-        const parsedVehicles = JSON.parse(storedVehicles);
+        if (storedVehicles) {
+          const parsedVehicles = JSON.parse(storedVehicles);
 
-        if (Array.isArray(parsedVehicles)) {
-          setVehicles(parsedVehicles);
-          return;
+          if (Array.isArray(parsedVehicles)) {
+            setVehicles(parsedVehicles);
+            return;
+          }
         }
+
+        // First visit → load demo vehicles.
+        localStorage.setItem(
+          VEHICLES_STORAGE_KEY,
+          JSON.stringify(initialVehicles)
+        );
+
+        setVehicles(initialVehicles);
+      } catch (error) {
+        console.error("Failed to load provider vehicles:", error);
+        setVehicles(initialVehicles);
       }
-
-      // First visit → load demo vehicles.
-      localStorage.setItem(
-        VEHICLES_STORAGE_KEY,
-        JSON.stringify(initialVehicles)
-      );
-
-      setVehicles(initialVehicles);
-    } catch (error) {
-      console.error("Failed to load provider vehicles:", error);
-      setVehicles(initialVehicles);
-    }
+    }, 0);
+    return () => window.clearTimeout(initialLoad);
   }, []);
 
   // CHANGED: Save vehicle changes.

@@ -111,7 +111,7 @@ export default function ProviderEarningsPage() {
   };
 
   useEffect(() => {
-    loadCompletedTrips();
+    const initialLoad = window.setTimeout(() => loadCompletedTrips(), 0);
 
     // CHANGED: Refresh earnings when another provider/customer page
     // updates the booking flow.
@@ -130,6 +130,7 @@ export default function ProviderEarningsPage() {
     );
 
     return () => {
+      window.clearTimeout(initialLoad);
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener(
         "infurnusBookingUpdated",

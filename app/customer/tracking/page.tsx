@@ -254,7 +254,7 @@ export default function TrackingPage() {
             </h1>
 
             <p className="mt-2 text-sm text-slate-500">
-              You don't have an active booking right now.
+              You don&apos;t have an active booking right now.
             </p>
 
             <Link

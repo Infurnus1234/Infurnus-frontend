@@ -166,112 +166,6 @@ export default function WalletPage() {
   // Load wallet data from localStorage
   // ==========================================================
 
-  useEffect(() => {
-    const loadWallet = () => {
-      try {
-        // ----------------------------------------------------
-        // 1. Load saved wallet balance
-        // ----------------------------------------------------
-
-        const savedBalance =
-          localStorage.getItem(
-            "infurnusWalletBalance"
-          );
-
-        if (savedBalance !== null) {
-          const parsedBalance =
-            Number(savedBalance);
-
-          if (
-            !Number.isNaN(parsedBalance)
-          ) {
-            setBalance(parsedBalance);
-          }
-        } else {
-          localStorage.setItem(
-            "infurnusWalletBalance",
-            String(INITIAL_BALANCE)
-          );
-
-          setBalance(INITIAL_BALANCE);
-        }
-
-        // ----------------------------------------------------
-        // 2. Load saved transactions
-        // ----------------------------------------------------
-
-        const savedTransactions =
-          localStorage.getItem(
-            "infurnusWalletTransactions"
-          );
-
-        if (savedTransactions) {
-          const parsedTransactions =
-            JSON.parse(
-              savedTransactions
-            ) as Transaction[];
-
-          setTransactions(
-            parsedTransactions
-          );
-        } else {
-          localStorage.setItem(
-            "infurnusWalletTransactions",
-            JSON.stringify(
-              INITIAL_TRANSACTIONS
-            )
-          );
-
-          setTransactions(
-            INITIAL_TRANSACTIONS
-          );
-        }
-
-        // ----------------------------------------------------
-        // 3. Process completed rides
-        // ----------------------------------------------------
-
-        processCompletedBookings();
-      } catch (error) {
-        console.error(
-          "Unable to load wallet:",
-          error
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadWallet();
-
-    // ========================================================
-    // CHANGED:
-    // Listen for provider trip completion
-    // ========================================================
-
-    window.addEventListener(
-      "infurnusBookingUpdated",
-      loadWallet
-    );
-
-    window.addEventListener(
-      "storage",
-      loadWallet
-    );
-
-    return () => {
-      window.removeEventListener(
-        "infurnusBookingUpdated",
-        loadWallet
-      );
-
-      window.removeEventListener(
-        "storage",
-        loadWallet
-      );
-    };
-  }, []);
-
   // ==========================================================
   // CHANGED:
   // Process completed bookings
@@ -406,6 +300,113 @@ export default function WalletPage() {
       );
     }
   };
+
+  useEffect(() => {
+    const loadWallet = () => {
+      try {
+        // ----------------------------------------------------
+        // 1. Load saved wallet balance
+        // ----------------------------------------------------
+
+        const savedBalance =
+          localStorage.getItem(
+            "infurnusWalletBalance"
+          );
+
+        if (savedBalance !== null) {
+          const parsedBalance =
+            Number(savedBalance);
+
+          if (
+            !Number.isNaN(parsedBalance)
+          ) {
+            setBalance(parsedBalance);
+          }
+        } else {
+          localStorage.setItem(
+            "infurnusWalletBalance",
+            String(INITIAL_BALANCE)
+          );
+
+          setBalance(INITIAL_BALANCE);
+        }
+
+        // ----------------------------------------------------
+        // 2. Load saved transactions
+        // ----------------------------------------------------
+
+        const savedTransactions =
+          localStorage.getItem(
+            "infurnusWalletTransactions"
+          );
+
+        if (savedTransactions) {
+          const parsedTransactions =
+            JSON.parse(
+              savedTransactions
+            ) as Transaction[];
+
+          setTransactions(
+            parsedTransactions
+          );
+        } else {
+          localStorage.setItem(
+            "infurnusWalletTransactions",
+            JSON.stringify(
+              INITIAL_TRANSACTIONS
+            )
+          );
+
+          setTransactions(
+            INITIAL_TRANSACTIONS
+          );
+        }
+
+        // ----------------------------------------------------
+        // 3. Process completed rides
+        // ----------------------------------------------------
+
+        processCompletedBookings();
+      } catch (error) {
+        console.error(
+          "Unable to load wallet:",
+          error
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    const initialLoad = window.setTimeout(() => loadWallet(), 0);
+
+    // ========================================================
+    // CHANGED:
+    // Listen for provider trip completion
+    // ========================================================
+
+    window.addEventListener(
+      "infurnusBookingUpdated",
+      loadWallet
+    );
+
+    window.addEventListener(
+      "storage",
+      loadWallet
+    );
+
+    return () => {
+      window.clearTimeout(initialLoad);
+      window.removeEventListener(
+        "infurnusBookingUpdated",
+        loadWallet
+      );
+
+      window.removeEventListener(
+        "storage",
+        loadWallet
+      );
+    };
+  }, []);
 
   // ==========================================================
   // CHANGED:

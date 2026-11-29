@@ -530,7 +530,7 @@ export default function BookingsPage() {
               </h2>
 
               <p className="mt-2 text-sm text-slate-500">
-                You don't have any{" "}
+                You don&apos;t have any{" "}
                 {activeTab.toLowerCase()}{" "}
                 bookings.
               </p>

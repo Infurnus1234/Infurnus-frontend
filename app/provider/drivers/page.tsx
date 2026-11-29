@@ -98,43 +98,6 @@ export default function ProviderDriversPage() {
   // CHANGED: Action menu
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
 
-  // CHANGED: Load drivers and vehicles
-  useEffect(() => {
-    loadDrivers();
-    loadVehicles();
-
-    const handleVehiclesUpdated = () => {
-      loadVehicles();
-      loadDrivers();
-    };
-
-    const handleDriversUpdated = () => {
-      loadDrivers();
-    };
-
-    window.addEventListener(
-      "infurnusVehiclesUpdated",
-      handleVehiclesUpdated
-    );
-
-    window.addEventListener(
-      "infurnusDriversUpdated",
-      handleDriversUpdated
-    );
-
-    return () => {
-      window.removeEventListener(
-        "infurnusVehiclesUpdated",
-        handleVehiclesUpdated
-      );
-
-      window.removeEventListener(
-        "infurnusDriversUpdated",
-        handleDriversUpdated
-      );
-    };
-  }, []);
-
   // CHANGED: Load persisted drivers
   const loadDrivers = () => {
     try {
@@ -194,6 +157,46 @@ export default function ProviderDriversPage() {
     }
   };
 
+  // CHANGED: Load drivers and vehicles
+  useEffect(() => {
+    const initialLoad = window.setTimeout(() => {
+      loadDrivers();
+      loadVehicles();
+    }, 0);
+
+    const handleVehiclesUpdated = () => {
+      loadVehicles();
+      loadDrivers();
+    };
+
+    const handleDriversUpdated = () => {
+      loadDrivers();
+    };
+
+    window.addEventListener(
+      "infurnusVehiclesUpdated",
+      handleVehiclesUpdated
+    );
+
+    window.addEventListener(
+      "infurnusDriversUpdated",
+      handleDriversUpdated
+    );
+
+    return () => {
+      window.clearTimeout(initialLoad);
+      window.removeEventListener(
+        "infurnusVehiclesUpdated",
+        handleVehiclesUpdated
+      );
+
+      window.removeEventListener(
+        "infurnusDriversUpdated",
+        handleDriversUpdated
+      );
+    };
+  }, []);
+
   // CHANGED: Save drivers
   const saveDrivers = (updatedDrivers: Driver[]) => {
     setDrivers(updatedDrivers);
@@ -233,15 +236,9 @@ export default function ProviderDriversPage() {
 
   // CHANGED: Add driver and persist it
   const addDriver = (
-    driver: Omit<Driver, "id" | "createdAt">
+    driver: Driver
   ) => {
-    const newDriver: Driver = {
-      ...driver,
-      id: Date.now(),
-      createdAt: new Date().toISOString(),
-    };
-
-    saveDrivers([newDriver, ...drivers]);
+    saveDrivers([driver, ...drivers]);
 
     // CHANGED: Update assigned vehicle
     if (driver.vehicleId) {
@@ -641,7 +638,7 @@ const toggleDriverStatus = (
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-xl border border-slate-100 p-3">
                     <p className="text-xs text-slate-400">
-                      Today's Earnings
+                      Today&apos;s Earnings
                     </p>
 
                     <p className="mt-1 text-sm font-bold text-slate-950">
@@ -790,7 +787,7 @@ function AddDriverModal({
 }: {
   onClose: () => void;
   onAdd: (
-    driver: Omit<Driver, "id" | "createdAt">
+    driver: Driver
   ) => void;
   vehicles: Vehicle[];
   drivers: Driver[];
@@ -847,7 +844,10 @@ function AddDriverModal({
       return;
     }
 
+    const createdAt = new Date();
     onAdd({
+      id: createdAt.getTime(),
+      createdAt: createdAt.toISOString(),
       name: cleanName,
       phone: cleanPhone,
       vehicle: selectedVehicle.model,

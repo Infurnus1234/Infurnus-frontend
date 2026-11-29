@@ -43,7 +43,7 @@ const applications = [
     description:
       "Monitor users, bookings, vehicles, payments, reports and operations.",
     features: ["Analytics", "Management", "Security"],
-    href: "/admin",
+    href: "https://admin.infurnuslogistics.com",
     button: "Admin Portal",
   },
 ];

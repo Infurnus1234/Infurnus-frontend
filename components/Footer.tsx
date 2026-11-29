@@ -104,7 +104,7 @@ export default function Footer() {
               {company.map((item) => (
                 <li key={item}>
                   <Link
-                    href="/about"
+                    href={item === "Contact" || item === "Support" ? "/support" : "/about"}
                     className="text-sm text-slate-400 transition hover:text-blue-400"
                   >
                     {item}

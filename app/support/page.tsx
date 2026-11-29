@@ -172,7 +172,7 @@ export default function SupportPage() {
           </p>
 
           <a
-            href="mailto:support@infurnus.com"
+            href="mailto:support@infurnuslogistics.com"
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
           >
             <Mail size={18} />

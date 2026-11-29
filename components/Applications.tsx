@@ -34,8 +34,8 @@ const applications = [
     description:
       "Manage bulk bookings, deliveries, branches, invoices and payments.",
     features: ["Bulk Booking", "Delivery", "Billing"],
-    href: "/vendor",
-    button: "Vendor Portal",
+    href: "/business",
+    button: "Business Solutions",
   },
   {
     icon: "⚙️",
